@@ -1,75 +1,69 @@
 # SlipSurfaceIQ Settle
 
-Bağımsız, yerel **Python / PySide6** geoteknik oturma analizi masaüstü uygulaması (Nordic Dark · TR / EN).
+Bağımsız, tek çalıştırılabilir ikili (**Rust / `egui`**) geoteknik oturma analizi masaüstü uygulaması (Nordic Dark · TR / EN).
 
-Standalone native **Python / PySide6** geotechnical settlement analysis desktop application.
+Standalone single-binary native **Rust / `egui`** geotechnical settlement analysis desktop application (Nordic Dark · TR / EN).
 
 ---
 
 ## Özellikler / Features
 
-- **Temel & Dolgu Geometrileri / Geometries**: Dikdörtgen, Şerit, Daire temeller ve şevli trapez dolgular (*embankment*).
+- **Temel & Dolgu Geometrileri / Geometries**: Dikdörtgen (*rectangle*), Şerit (*strip*), Daire (*circle*) temeller ve şevli trapez dolgular (*embankment*).
 - **Gerilme Dağılımı / Stress Distribution**: Boussinesq (elastik, Newmark / Flamant) ve 2:1 yayılma.
 - **Ani Oturma / Immediate Settlement**: Tabakalı elastik (Steinbrenner $F_1, F_2$) ve Schmertmann et al. (1978) ($C_1, C_2, I_{zp}$).
-- **Birincil Konsolidasyon & İkincil Sıkışma**: $C_c, C_r, e_0, \text{OCR}$ ile alt tabaka bazlı birincil oturma; Mesri $C_\alpha / C_c$ yaklaşımıyla ikincil sıkışma; Terzaghi 1B zaman–oturma eğrisi ($t_{50}, t_{90}$).
-- **Akıllı Zemin Profili Editörü / Smart Soil Profile Editor**: Granüler / kohezyonlu tabakaya göre ilgili hücrelerin otomatik etkinleştirilmesi, canlı derinlik aralıkları, tabaka sıralama (`↑` / `↓`), çoğaltma ve hızlı ekleme.
-- **Gömülü İnteraktif Grafikler / Embedded Interactive Plots**: PySide6 içine doğrudan gömülü Matplotlib (`FigureCanvasQTAgg`) ile yakınlaştırma, kaydırma, sıfırlama, canlı koordinat okuma ve yüksek çözünürlüklü PNG kaydı (7 analiz grafiği + 4 çalışma grafiği).
-- **Parametrik & Güvenilirlik Çalışması / Parametric & Reliability Study**: Tek tek tarama (OAT), Latin hiperküp (LHS) ve Monte Carlo örneklemesi; arka planda çalışan ilerleme çubuğu ve iptal desteği; aşılma olasılığı (%95 güven aralığı ve $\beta$ güvenilirlik indeksi), Spearman $\rho$ tornado duyarlılık grafiği; CSV ve XLSX dışa aktarma.
-- **Hesap Raporları & Proje Dosyaları**: Tek tıkla **PDF**, **HTML** ve **DOCX** hesap raporu dışa aktarma; `.settle` / `.json` proje dosyası kaydetme ve açma (SlipSurfaceIQ Suite `.settle` formatıyla tam uyumlu).
-- **Arayüz**: Sadece **Nordic Dark** tasarım dili ve canlı **Türkçe / English** dil geçişi.
+- **Birincil Konsolidasyon & İkincil Sıkışma**: $C_c, C_r, e_0, \text{OCR}$ ile alt tabaka bazlı birincil oturma; Mesri $C_\alpha$ yaklaşımıyla ikincil sıkışma; Terzaghi 1B zaman–oturma eğrisi ($t_{50}, t_{90}$).
+- **Akıllı Zemin Profili Editörü / Smart Soil Profile Editor**: Granüler / kohezyonlu türe göre konsolidasyon hücrelerinin otomatik etkinleştirilmesi, canlı toplam derinlik, tabaka sıralama (`↑` / `↓`) ve hızlı önayarlar (`+ Granüler`, `+ Kohezyonlu`).
+- **Etkileşimli `egui_plot` Grafikleri / Interactive Plots**: 7 analiz grafiği (*Kesit & Boussinesq gerilme soğanı eş gerilme eğrileri*, *Derinlikle gerilmeler*, *Etki katsayıları*, *Derinlikle oturma*, *Zaman–oturma (log)*, *Noktalarda yığılı çubuk*, *Kesit oturma çanağı*) ve 4 parametrik çalışma grafiği (*OAT tarama*, *Histogram*, *Saçılım*, *Spearman $\rho$ Tornado*).
+- **Parametrik & Güvenilirlik Çalışması / Parametric & Reliability Study**: Tek tek tarama (OAT), Latin hiperküp (LHS) ve Monte Carlo (MC) örneklemesi; iptal edilebilir arka plan işçisi ve ilerleme çubuğu; aşılma olasılığı $P_f$ (%95 Wilson güven aralığı ve $\beta$ güvenilirlik indeksi), Spearman $\rho$ duyarlılık ve RFC-4180 CSV dışa aktarma.
+- **Tek Dosyalı Hesap Raporları & Proje Dosyaları**: Tüm vektör `<svg>` grafikleri ve `@media print` biçimlendirmesi gömülü tek dosyalı **HTML** hesap raporu, düz metin **TXT** özeti ve `.settle` / `.json` proje dosyası uyumluluğu.
+- **Arayüz**: Sadece **Nordic Dark** tema ve canlı **Türkçe (`TR`) / English (`EN`)** dil geçişi.
 
 ---
 
 ## Ekran Görüntüleri / Screenshots
 
-| Özet ve KPI Kartları | Zemin Editörü ve Gerilme Soğanı |
+| Özet ve KPI Kartları (TR) | Zemin Editörü ve Gerilme Soğanı (TR) |
 | --- | --- |
-| ![Summary](docs/screenshots/settle-summary-dark.png) | ![Soil & Schematic](docs/screenshots/settle-soil-schematic-dark.png) |
+| ![Overview TR](docs/screenshots/settle-overview-tr.png) | ![Schematic Stress Bulb TR](docs/screenshots/settle-charts-stress-bulb-tr.png) |
 
-| Zaman–Oturma Grafiği | Parametrik / Güvenilirlik Çalışması |
+| Zaman–Oturma Grafiği (EN) | Parametrik / Güvenilirlik Çalışması (TR) |
 | --- | --- |
-| ![Time-Settlement](docs/screenshots/settle-time-chart-dark.png) | ![Parametric Study](docs/screenshots/settle-study-dark.png) |
+| ![Time-Settlement EN](docs/screenshots/settle-charts-time-en.png) | ![Parametric Study LHS TR](docs/screenshots/settle-study-lhs-tr.png) |
 
 ---
 
-## Kurulum ve Çalıştırma / Install & Run
+## Derleme ve Çalıştırma / Build & Run
 
-Gereksinimler / Requirements: Python 3.10+.
-
-```bash
-python -m pip install -r requirements.txt
-python main.py
-```
-
-Diğer başlatma seçenekleri / Additional launch options:
+Gereksinimler / Requirements: Rust toolchain (`1.85+` / stable; Ubuntu Linux üzerinde X11/OpenGL geliştirme başlıkları: `libgtk-3-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev libgl1-mesa-dev`).
 
 ```bash
-# İngilizce arayüzle aç / Launch in English
-python main.py --lang en
+# Masaüstü uygulamasını derleyip başlat / Build & launch GUI (default TR)
+cargo run --release
 
-# Mevcut bir .settle projesini doğrudan aç / Open a .settle project directly
-python main.py gui project.settle
+# İngilizce arayüzle veya mevcut bir .settle dosyasıyla aç / Launch in EN or open a project
+cargo run --release -- gui --lang en --project demo.settle
 
-# Paket olarak çalıştır / Run as module
-python -m settle_app
+# Örnek proje oluştur / Create an example .settle project
+cargo run --release -- example demo.settle
 
-# Komut satırından örnek proje oluştur, analiz et ve PDF rapor al / Headless CLI
-python main.py example -o demo.settle
-python main.py --lang tr run demo.settle -o rapor.pdf
-python main.py --lang tr study demo.settle -o calisma.xlsx
+# Komut satırından hesap ve HTML/TXT rapor üret / Headless run + reports
+cargo run --release -- run demo.settle --lang tr --html rapor.html --txt ozet.txt
+
+# Komut satırından parametrik/güvenilirlik çalışması ve CSV+HTML dışa aktarımı
+cargo run --release -- study demo.settle --lang tr --csv calisma.csv --html rapor.html
 ```
 
 ---
 
-## Testler / Tests
+## Doğrulama ve Testler / Verification & Tests
 
 ```bash
-python -m pip install -r requirements-dev.txt
-python -m pytest
-ruff check main.py settle_app tests scripts
+cargo fmt --all -- --check
+cargo clippy --all-targets -- -D warnings
+cargo test --all-targets
 ```
 
-> **Not:** Sayısal duman ve regresyon testleri bağımsız mühendislik doğrulamasının yerini tutmaz.
+> **Not:** Otomatik sayısal parite ve kullanıcı arayüzü testleri bağımsız mühendislik doğrulamasının yerini tutmaz.
 
 ---
 

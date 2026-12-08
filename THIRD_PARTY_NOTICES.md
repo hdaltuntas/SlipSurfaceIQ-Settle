@@ -5,23 +5,21 @@ SlipSurfaceIQ Settle's **original source code** is licensed under the
 (SPDX identifier: `AGPL-3.0-only`).
 Copyright © 2026 **Hasan Deniz Altuntaş**.
 
-The libraries below are independently developed and retain their own
-copyrights and license terms. SlipSurfaceIQ does **not** relicense their
-source code.
+The crates, assets, and system libraries below are independently developed and retain their own
+copyrights and license terms. SlipSurfaceIQ does **not** relicense their source code.
 
-| Library | License | Purpose | Upstream license / notices |
+| Component | License | Purpose | Upstream repository / notice |
 | --- | --- | --- | --- |
-| Python | PSF License 2.0 | Language runtime | https://docs.python.org/3/license.html |
-| NumPy | BSD-3-Clause | Numerical arrays and vector operations | https://numpy.org/doc/stable/license.html |
-| SciPy | BSD-3-Clause | Scientific computing and optimization | https://github.com/scipy/scipy/blob/main/LICENSE.txt |
-| Matplotlib | Matplotlib License (PSF-derived) | Scientific plots and figures | https://matplotlib.org/stable/project/license.html |
-| ReportLab | BSD-style ReportLab license | PDF reports | https://pypi.org/project/reportlab/ |
-| PySide6 Essentials | LGPLv3 / GPLv2 / GPLv3 / commercial | Native desktop GUI | https://doc.qt.io/qtforpython-6/ |
-| Shiboken6 | LGPLv3 / GPLv3 / commercial | Qt/Python binding layer | https://doc.qt.io/qtforpython-6/ |
-| python-docx | MIT | Word documents | https://github.com/python-openxml/python-docx/blob/master/LICENSE |
-| openpyxl | MIT | Excel files | https://pypi.org/project/openpyxl/ |
-| pytest (development) | MIT | Tests | https://github.com/pytest-dev/pytest/blob/main/LICENSE |
-| Ruff (development) | MIT | Source linting | https://github.com/astral-sh/ruff/blob/main/LICENSE |
+| `egui` / `eframe` / `egui_extras` | MIT OR Apache-2.0 | Immediate-mode native GUI & OpenGL/glow shell | https://github.com/emilk/egui |
+| `egui_plot` | MIT OR Apache-2.0 | Interactive 2D engineering charts & plot pan/zoom | https://github.com/emilk/egui_plot |
+| `resvg` / `usvg` / `tiny-skia` | MPL-2.0 / BSD-3-Clause | Pure-Rust SVG icon rasterization | https://github.com/linebender/resvg |
+| `rfd` | MIT | Native OS file open/save dialogs | https://github.com/PolyMeilex/rfd |
+| `serde` / `serde_json` | MIT OR Apache-2.0 | `.settle` / `.json` project serialization | https://github.com/serde-rs/serde |
+| `clap` | MIT OR Apache-2.0 | Command-line interface & subcommands | https://github.com/clap-rs/clap |
+| `image` | MIT OR Apache-2.0 | PNG encoding for screenshot capture | https://github.com/image-rs/image |
+| `egui_kittest` (dev) | MIT OR Apache-2.0 | Automated egui harness & glyph verification tests | https://github.com/emilk/egui |
+| `tempfile` (dev) | MIT OR Apache-2.0 | Isolated temporary directories in tests | https://github.com/Stebalien/tempfile |
+| `DejaVu Fonts` | Bitstream Vera / Arev / Public Domain | Embedded Unicode & Turkish/math sans & mono fonts | https://dejavu-fonts.github.io/License.html |
 
-Actual installed dependency versions are displayed in the application's
-**Help / Yardım → About / Hakkında → Libraries / Kütüphaneler** tab.
+Actual licensing details are also summarized in the application's
+**Help / Yardım → About SlipSurfaceIQ Settle** dialog.
